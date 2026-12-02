@@ -242,7 +242,7 @@ class PluginCreditTicket extends CommonDBTM
                     $voucher_names[$voucher['id']] = $voucher['name'];
                 }
             }
-            $showuserlink = Session::haveRight('user', READ);
+            $showuserlink = Session::haveRight(User::$rightname, READ);
             $usernames = [];
 
             foreach ($consumptions as $data) {
@@ -266,11 +266,7 @@ class PluginCreditTicket extends CommonDBTM
                         : NOT_AVAILABLE,
                     'plugin_credit_types_id'    => $data['plugin_credit_types_id'],
                     'date_creation'             => $data['date_creation'],
-<<<<<<< HEAD
-                    'users_id'                  => Session::haveRight(User::$rightname, READ) == true ? getUserLink($data["users_id"]) : getUserName($data["users_id"]),
-=======
                     'users_id'                  => $usernames[$users_id],
->>>>>>> 924d8dc (Fix(Perf): remove per-row SQL queries from voucher views and the init activation check (#280))
                     'consumed'                  => $data['consumed'],
                     'itemtype'                  => PluginCreditTicket::class,
                 ]);
@@ -457,7 +453,7 @@ class PluginCreditTicket extends CommonDBTM
                 'ORDER'     => [self::getTable() . '.id DESC'],
             ]);
 
-            $showuserlink = Session::haveRight('user', READ);
+            $showuserlink = Session::haveRight(User::$rightname, READ);
             $usernames = [];
 
             foreach ($iterator as $data) {
@@ -477,9 +473,6 @@ class PluginCreditTicket extends CommonDBTM
                     $type = Ticket::getTicketTypeName($data['type']);
                 }
 
-<<<<<<< HEAD
-                $showuserlink = Session::haveRight(User::$rightname, READ) ? 1 : 0;
-=======
                 $category = __('None');
                 if ($data['credit_category_name'] !== null) {
                     $itilcat = new ITILCategory();
@@ -490,7 +483,6 @@ class PluginCreditTicket extends CommonDBTM
                     ];
                     $category = $itilcat->getName();
                 }
->>>>>>> 924d8dc (Fix(Perf): remove per-row SQL queries from voucher views and the init activation check (#280))
 
                 $users_id = $data['credit_users_id'];
                 $usernames[$users_id] ??= $showuserlink ? getUserLink($users_id) : getUserName($users_id);
