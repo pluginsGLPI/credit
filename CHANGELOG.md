@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Fix missing "Add" button on the credit vouchers list
+
 ## [1.15.8] - 2026-10-27
 
 ### Fixed
