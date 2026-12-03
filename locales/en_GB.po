@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 05:53+0000\n"
-"PO-Revision-Date: 2026-11-27 05:53+0000\n"
+"POT-Creation-Date: 2026-12-03 22:51+0000\n"
+"PO-Revision-Date: 2026-12-03 22:51+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
 "Language: en_GB\n"
@@ -86,6 +86,10 @@ msgid "Voucher name"
 msgstr "Voucher name"
 
 #: templates/tickets/form.html.twig templates/tickets/consume.html.twig
+#: public/js/ticket_credit.js:57 public/js/ticket_credit.js:58
+#: public/js/ticket_credit.js:72 public/js/ticket_credit.js:73
+#: public/js/ticket_credit.js:109 public/js/ticket_credit.js:110
+#: public/js/ticket_credit.js:122 public/js/ticket_credit.js:123
 msgid "Maximum consumable quantity"
 msgstr "Maximum consumable quantity"
 

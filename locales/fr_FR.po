@@ -6,15 +6,16 @@
 # Translators:
 # Cédric Anne, 2023
 # Marie Bressy, 2026
+# Anthony Montebrun, 2026
 # 
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 04:46+0000\n"
+"POT-Creation-Date: 2026-12-03 22:51+0000\n"
 "PO-Revision-Date: 2018-06-01 14:02+0000\n"
-"Last-Translator: Marie Bressy, 2026\n"
+"Last-Translator: Anthony Montebrun, 2026\n"
 "Language-Team: French (France) (https://app.transifex.com/pluginsGLPI/teams/73419/fr_FR/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -91,8 +92,12 @@ msgid "Voucher name"
 msgstr "Nom du crédit"
 
 #: templates/tickets/form.html.twig templates/tickets/consume.html.twig
+#: public/js/ticket_credit.js:57 public/js/ticket_credit.js:58
+#: public/js/ticket_credit.js:72 public/js/ticket_credit.js:73
+#: public/js/ticket_credit.js:109 public/js/ticket_credit.js:110
+#: public/js/ticket_credit.js:122 public/js/ticket_credit.js:123
 msgid "Maximum consumable quantity"
-msgstr "Quantité maximum consommable :"
+msgstr "Quantité maximum consommable"
 
 #: templates/tickets/form.html.twig
 msgid "Consumed credits for this ticket"
