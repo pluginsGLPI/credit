@@ -29,7 +29,6 @@
  * -------------------------------------------------------------------------
  */
 use Glpi\Event;
-use Glpi\Exception\Http\BadRequestHttpException;
 
 $PluginCreditEntity = new PluginCreditEntity();
 
@@ -61,8 +60,8 @@ if (isset($_POST["add"])) {
     $PluginCreditEntity->check($_POST['id'], PURGE);
     $PluginCreditEntity->delete($_POST, true);
     $PluginCreditEntity->redirectToList();
-} elseif (isset($_GET['id'])) {
-    $ID = isset($_GET['id']) ? intval($_GET['id']) : 0;
+} else {
+    $ID = (int) ($_GET['id'] ?? 0);
 
     Session::checkRight(PluginCreditEntity::$rightname, READ);
 
@@ -74,6 +73,4 @@ if (isset($_POST["add"])) {
     Html::header(PluginCreditEntity::getTypeName(), $_SERVER['PHP_SELF'], "admin", PluginCreditEntity::class, "credit");
     $PluginCreditEntity->display(['id' => $ID]);
     Html::footer();
-} else {
-    throw new BadRequestHttpException();
 }

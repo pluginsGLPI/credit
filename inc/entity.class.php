@@ -61,18 +61,6 @@ class PluginCreditEntity extends CommonDBTM
         return true;
     }
 
-    public static function getMenuContent()
-    {
-        $menu = [];
-        if (self::canView()) {
-            $menu['title']           = self::getTypeName(Session::getPluralNumber());
-            $menu['page']            = self::getSearchURL(false);
-            $menu['icon']            = self::getIcon();
-            $menu['links']['search'] = self::getSearchURL(false);
-        }
-        return $menu;
-    }
-
     public function getTabNameForItem(CommonGLPI $item, $withtemplate = 0)
     {
         if ($item instanceof Entity) {
