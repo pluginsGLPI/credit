@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 04:46+0000\n"
+"POT-Creation-Date: 2026-12-01 13:05+0000\n"
 "PO-Revision-Date: 2018-06-01 14:02+0000\n"
 "Last-Translator: DWXXX, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/pluginsGLPI/teams/73419/zh_CN/)\n"
@@ -92,6 +92,10 @@ msgid "Voucher name"
 msgstr "凭证名称"
 
 #: templates/tickets/form.html.twig templates/tickets/consume.html.twig
+#: public/js/ticket_credit.js:57 public/js/ticket_credit.js:58
+#: public/js/ticket_credit.js:72 public/js/ticket_credit.js:73
+#: public/js/ticket_credit.js:109 public/js/ticket_credit.js:110
+#: public/js/ticket_credit.js:122 public/js/ticket_credit.js:123
 msgid "Maximum consumable quantity"
 msgstr "最大消耗数量"
 
