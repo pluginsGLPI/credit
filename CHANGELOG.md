@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+<<<<<<< HEAD
 ### Added
 
 - Credit vouchers can be restricted to incidents and/or requests (both enabled by default)
+=======
+### Fixed
+
+- Improve performance of the consumed details, the ticket Credit tab and the entity Credit tab, which no longer run SQL queries for each displayed row
+- Remove 2 SQL queries from every GLPI page by dropping the plugin's own activation check
+- Delete the default voucher options of a ticket when it is purged
+>>>>>>> 924d8dc (Fix(Perf): remove per-row SQL queries from voucher views and the init activation check (#280))
 
 ### Changed
 
