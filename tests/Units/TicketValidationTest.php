@@ -215,4 +215,52 @@ final class TicketValidationTest extends DbTestCase
 
         $this->assertSame(4, (int) $credit_ticket->fields['consumed']);
     }
+
+    public function testPrepareInputForUpdateKeepsConsumptionEditableOnUnavailableVoucher(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $ticket = $this->createTicket();
+        $credit = $this->createCreditVoucher(['quantity' => 5]);
+
+        $credit_ticket = new PluginCreditTicket();
+        $this->assertGreaterThan(0, (int) $credit_ticket->add([
+            'tickets_id'                => $ticket->getID(),
+            'plugin_credit_entities_id' => $credit->getID(),
+            'consumed'                  => 1,
+            'users_id'                  => Session::getLoginUserID(),
+        ]));
+
+        // Voucher deactivated and expired after the consumption was recorded.
+        $this->assertTrue($credit->update([
+            'id'        => $credit->getID(),
+            'is_active' => 0,
+            'end_date'  => date('Y-m-d', strtotime('-1 day')),
+        ]));
+
+        $this->assertTrue($credit_ticket->update([
+            'id'       => $credit_ticket->getID(),
+            'consumed' => 2,
+        ]));
+        $this->assertSame(2, (int) $credit_ticket->fields['consumed']);
+
+        // Moving the consumption onto an unavailable voucher is still refused.
+        $other_credit = $this->createCreditVoucher(['is_active' => 0]);
+        $this->assertFalse($credit_ticket->update([
+            'id'                        => $credit_ticket->getID(),
+            'plugin_credit_entities_id' => $other_credit->getID(),
+        ]));
+        $this->hasSessionMessages(ERROR, ['Selected credit voucher is not available for this ticket.']);
+    }
+
+    public function testActiveFilterCanIncludeNotYetStartedVouchers(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $credit = $this->createCreditVoucher(['begin_date' => date('Y-m-d', strtotime('+1 month'))]);
+        $table = PluginCreditEntity::getTable();
+
+        $this->assertSame(0, countElementsInTable($table, ['id' => $credit->getID()] + PluginCreditEntity::getActiveFilter()));
+        $this->assertSame(1, countElementsInTable($table, ['id' => $credit->getID()] + PluginCreditEntity::getActiveFilter(false)));
+    }
 }

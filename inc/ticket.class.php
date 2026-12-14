@@ -195,7 +195,7 @@ class PluginCreditTicket extends CommonDBTM
             && !in_array($ticket->fields['status'], array_merge(Ticket::getSolvedStatusArray(), Ticket::getClosedStatusArray()));
     }
 
-    private static function checkInput(array $input, ?self $current_credit = null): array|false
+    private static function checkInput(array $input, ?self $current_credit = null, bool $check_availability = true): array|false
     {
         $ticket_id = filter_var(
             $input['tickets_id'] ?? null,
@@ -250,9 +250,11 @@ class PluginCreditTicket extends CommonDBTM
         }
 
         $credit_entity = new PluginCreditEntity();
-        $credit_criteria = getEntitiesRestrictCriteria('', '', $ticket->getEntityID(), true);
-        $credit_criteria['id'] = $credit_id;
-        $credit_criteria += PluginCreditEntity::getActiveFilter();
+        $credit_criteria = ['id' => $credit_id];
+        if ($check_availability) {
+            $credit_criteria += getEntitiesRestrictCriteria('', '', $ticket->getEntityID(), true);
+            $credit_criteria += PluginCreditEntity::getActiveFilter();
+        }
 
         if (!$credit_entity->getFromDBByCrit($credit_criteria)) {
             Session::addMessageAfterRedirect(
@@ -272,7 +274,7 @@ class PluginCreditTicket extends CommonDBTM
             return false;
         }
 
-        if (!$credit_entity->isUsableForTicketType((int) $ticket->fields['type'])) {
+        if ($check_availability && !$credit_entity->isUsableForTicketType((int) $ticket->fields['type'])) {
             Session::addMessageAfterRedirect(
                 __s('This credit voucher cannot be used for this type of ticket', 'credit'),
                 true,
@@ -328,33 +330,24 @@ class PluginCreditTicket extends CommonDBTM
 
     public function prepareInputForUpdate($input)
     {
-        $credit = new self();
-        if (
-            !isset($input['id'])
-            || filter_var($input['id'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) === false
-            || !$credit->getFromDB((int) $input['id'])
-        ) {
-            Session::addMessageAfterRedirect(
-                __s('Unable to find the requested credit consumption.', 'credit'),
-                true,
-                ERROR,
-            );
-            return false;
-        }
-
         $input += [
-            'tickets_id'                => $credit->fields['tickets_id'],
-            'plugin_credit_entities_id' => $credit->fields['plugin_credit_entities_id'],
-            'consumed'                  => $credit->fields['consumed'],
+            'tickets_id'                => $this->fields['tickets_id'],
+            'plugin_credit_entities_id' => $this->fields['plugin_credit_entities_id'],
+            'consumed'                  => $this->fields['consumed'],
         ];
 
-        $validated_input = self::checkInput($input, $credit);
+        // Availability only matters when moving the consumption to another ticket or voucher,
+        // so consumptions on a since deactivated/expired voucher stay editable.
+        $target_changed = (int) $input['tickets_id'] !== (int) $this->fields['tickets_id']
+            || (int) $input['plugin_credit_entities_id'] !== (int) $this->fields['plugin_credit_entities_id'];
+
+        $validated_input = self::checkInput($input, $this, $target_changed);
         if ($validated_input === false) {
             return false;
         }
 
         $input = $validated_input + $input;
-        $input['users_id'] = $credit->fields['users_id'];
+        $input['users_id'] = $this->fields['users_id'];
 
         return $input;
     }
