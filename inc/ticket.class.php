@@ -265,7 +265,7 @@ class PluginCreditTicket extends CommonDBTM
             return false;
         }
 
-        if (!Session::haveAccessToEntity($credit_entity->getField('entities_id'), (bool) $credit_entity->getField('is_recursive'))) {
+        if (!PluginCreditEntity::canConsumeVoucher($credit_entity->getID())) {
             Session::addMessageAfterRedirect(
                 __s('You are not allowed to consume credits from the selected entity', 'credit'),
                 true,
@@ -286,16 +286,18 @@ class PluginCreditTicket extends CommonDBTM
         $quantity_sold = (int) $credit_entity->fields['quantity'];
         $quantity_consumed = self::getConsumedForCreditEntity($credit_entity->getID());
 
-        if (
-            $current_credit instanceof self
-            && (int) $current_credit->fields['plugin_credit_entities_id'] === $credit_entity->getID()
-        ) {
+        $same_voucher = $current_credit instanceof self
+            && (int) $current_credit->fields['plugin_credit_entities_id'] === $credit_entity->getID();
+        if ($same_voucher) {
             $quantity_consumed = max(0, $quantity_consumed - (int) $current_credit->fields['consumed']);
         }
 
         $quantity_remaining = max(0, $quantity_sold - $quantity_consumed);
 
-        if (0 !== $quantity_sold && $quantity_remaining < $consumed) {
+        // Lowering a consumption on its own voucher never adds to an overconsumption.
+        $is_decrease = $same_voucher && $consumed <= (int) $current_credit->fields['consumed'];
+
+        if (!$is_decrease && 0 !== $quantity_sold && $quantity_remaining < $consumed) {
             $message = sprintf(
                 __s('Quantity consumed exceeds remaining credits: %d', 'credit'),
                 $quantity_remaining,

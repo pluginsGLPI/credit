@@ -33,6 +33,7 @@ namespace GlpiPlugin\Credit\Tests\Units;
 
 use CommonITILActor;
 use CommonITILObject;
+use Entity;
 use Glpi\Tests\DbTestCase;
 use ITILSolution;
 use PluginCreditEntity;
@@ -251,6 +252,61 @@ final class TicketValidationTest extends DbTestCase
             'plugin_credit_entities_id' => $other_credit->getID(),
         ]));
         $this->hasSessionMessages(ERROR, ['Selected credit voucher is not available for this ticket.']);
+    }
+
+    public function testPrepareInputForUpdateAllowsLoweringOverconsumedConsumption(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        // Consumptions recorded while the voucher was unlimited, then its sold quantity is cut to 10.
+        $credit = $this->createCreditVoucher(['quantity' => 0]);
+        $credit_ticket = new PluginCreditTicket();
+        foreach ([12, 5] as $consumed) {
+            $this->assertGreaterThan(0, (int) $credit_ticket->add([
+                'tickets_id'                => $this->createTicket()->getID(),
+                'plugin_credit_entities_id' => $credit->getID(),
+                'consumed'                  => $consumed,
+                'users_id'                  => Session::getLoginUserID(),
+            ]));
+        }
+        $this->assertTrue($credit->update(['id' => $credit->getID(), 'quantity' => 10]));
+
+        // Sold 10, others 12, this row 5: lowering it to 3 reduces the overconsumption.
+        $this->assertTrue($credit_ticket->update(['id' => $credit_ticket->getID(), 'consumed' => 3]));
+        $this->assertSame(3, (int) $credit_ticket->fields['consumed']);
+
+        // Raising it back is still refused.
+        $this->assertFalse($credit_ticket->update(['id' => $credit_ticket->getID(), 'consumed' => 4]));
+        $this->hasSessionMessages(ERROR, ['Quantity consumed exceeds remaining credits: 0']);
+    }
+
+    public function testVoucherMustBeVisibleFromTicketEntity(): void
+    {
+        $this->login('glpi', 'glpi');
+
+        $child = $this->createItem(Entity::class, ['name' => 'Credit child entity', 'entities_id' => 0]);
+        $sibling = $this->createItem(Entity::class, ['name' => 'Credit sibling entity', 'entities_id' => 0]);
+        // Reload the session so the new entities are in the active entities.
+        $this->login('glpi', 'glpi');
+
+        $ticket = $this->createTicket(['entities_id' => $child->getID()]);
+        $sibling_credit = $this->createCreditVoucher(['entities_id' => $sibling->getID()]);
+        $parent_credit = $this->createCreditVoucher(['is_recursive' => 0]);
+        $recursive_parent_credit = $this->createCreditVoucher(['is_recursive' => 1]);
+
+        $credit_ticket = new PluginCreditTicket();
+        $input = fn(PluginCreditEntity $credit) => [
+            'tickets_id'                => $ticket->getID(),
+            'plugin_credit_entities_id' => $credit->getID(),
+            'consumed'                  => 1,
+            'users_id'                  => Session::getLoginUserID(),
+        ];
+
+        $this->assertFalse($credit_ticket->prepareInputForAdd($input($sibling_credit)));
+        $this->assertFalse($credit_ticket->prepareInputForAdd($input($parent_credit)));
+        $this->hasSessionMessages(ERROR, ['Selected credit voucher is not available for this ticket.']);
+
+        $this->assertIsArray($credit_ticket->prepareInputForAdd($input($recursive_parent_credit)));
     }
 
     public function testActiveFilterCanIncludeNotYetStartedVouchers(): void
