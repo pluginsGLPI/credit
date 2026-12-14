@@ -769,7 +769,7 @@ SQL;
             'FROM'   => 'glpi_plugin_credit_entities',
             'WHERE'  => [
                 'id' => $credit_id,
-            ] + self::getActiveFilter(),
+            ],
         ];
         $entity_result = $DB->request($entity_query)->current();
         if ($entity_result === false) {
