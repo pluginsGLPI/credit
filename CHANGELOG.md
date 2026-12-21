@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- Enforce credit voucher validity period, entity visibility and remaining quantity on every consumption path
+
 ## [1.16.2] - 2026-12-07
 
 <<<<<<< HEAD
@@ -77,7 +83,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Improve consumed credits modal readability and open related tickets in a new tab
 - Show credit vouchers list in entity tab for read-only users while keeping add/config forms restricted to editable contexts.
-- Improve credit validation and voucher handling.
 
 ## [1.15.2] - 2025-12-22
 
