@@ -607,21 +607,44 @@ SQL;
         return true;
     }
 
-    public static function getActiveFilter()
+    /**
+     * @param bool $started Also exclude vouchers whose begin date is in the future
+     *                      (false lets a voucher be picked as a default ahead of time).
+     */
+    public static function getActiveFilter(bool $started = true)
     {
         /** @var DBmysql $DB */
         global $DB;
+        $periods = [
+            [
+                'OR' => [
+                    'glpi_plugin_credit_entities.end_date' => null,
+                    new QueryExpression(
+                        sprintf(
+                            'NOW() <= %s',
+                            $DB->quoteName('glpi_plugin_credit_entities.end_date'),
+                        ),
+                    ),
+                ],
+            ],
+        ];
+        if ($started) {
+            $periods[] = [
+                'OR' => [
+                    'glpi_plugin_credit_entities.begin_date' => null,
+                    new QueryExpression(
+                        sprintf(
+                            '%s <= NOW()',
+                            $DB->quoteName('glpi_plugin_credit_entities.begin_date'),
+                        ),
+                    ),
+                ],
+            ];
+        }
+
         return [
             'glpi_plugin_credit_entities.is_active' => 1,
-            'OR' => [
-                'glpi_plugin_credit_entities.end_date' => null,
-                new QueryExpression(
-                    sprintf(
-                        'NOW() < %s',
-                        $DB->quoteName('glpi_plugin_credit_entities.end_date'),
-                    ),
-                ),
-            ],
+            'AND' => $periods,
         ];
     }
 
@@ -749,6 +772,10 @@ SQL;
             ],
         ];
         $entity_result = $DB->request($entity_query)->current();
+        if ($entity_result === false) {
+            return 0;
+        }
+
         $overconsumption_allowed = $entity_result['overconsumption_allowed'];
         $quantity_sold           = (int) $entity_result['quantity'];
 

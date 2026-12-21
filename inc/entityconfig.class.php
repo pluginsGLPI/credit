@@ -86,7 +86,7 @@ class PluginCreditEntityConfig extends CommonDBTM
             'config'            => $config->fields,
             'entity_id'         => $entity_id,
             'form_url'          => self::getFormUrl(),
-            'active_filter'     => PluginCreditEntity::getActiveFilter(),
+            'active_filter'     => PluginCreditEntity::getActiveFilter(false),
             'is_new_item'       => $config->isNewItem(),
             'creditentityclass' => PluginCreditEntity::class,
         ]);
