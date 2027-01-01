@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 13:05+0000\n"
+"POT-Creation-Date: 2027-01-01 04:40+0000\n"
 "PO-Revision-Date: 2018-06-01 14:02+0000\n"
 "Last-Translator: DWXXX, 2026\n"
 "Language-Team: Chinese (China) (https://app.transifex.com/pluginsGLPI/teams/73419/zh_CN/)\n"
@@ -23,13 +23,37 @@ msgstr ""
 "Language: zh_CN\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: templates/creditentity_config.hmtl.twig
+msgid "Default options for entity"
+msgstr "实体默认选项"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "By default consume a voucher for : "
+msgstr "默认消耗凭证为："
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default voucher for : "
+msgstr "默认凭证为："
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for followups"
+msgstr "跟进默认值"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for tasks"
+msgstr "任务默认值"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for solutions"
+msgstr "解决方案默认值"
+
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:200
+#: inc/entity.class.php:188
 msgid "Usable for incidents"
 msgstr ""
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:201
+#: inc/entity.class.php:189
 msgid "Usable for requests"
 msgstr ""
 
@@ -38,38 +62,36 @@ msgid "Quantities"
 msgstr "数量"
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:195 inc/notificationtargetentity.class.php:112
-#: inc/notificationtargetentity.class.php:130
+#: inc/notificationtargetentity.class.php:112
+#: inc/notificationtargetentity.class.php:130 inc/entity.class.php:183
 msgid "Quantity sold"
 msgstr "销售数量"
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:198 inc/notificationtargetentity.class.php:114
-#: inc/notificationtargetentity.class.php:137
+#: inc/notificationtargetentity.class.php:114
+#: inc/notificationtargetentity.class.php:137 inc/entity.class.php:186
 msgid "Allow overconsumption"
 msgstr "过量冲减"
 
 #: templates/creditentity_form.html.twig templates/tickets/form.html.twig
 #: templates/tickets/consume.html.twig
-#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:640
-#: inc/entity.class.php:196 inc/notificationtargetentity.class.php:116
-#: inc/notificationtargetentity.class.php:134 hook.php:132
+#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:699
+#: inc/notificationtargetentity.class.php:116
+#: inc/notificationtargetentity.class.php:134 inc/entity.class.php:184
+#: hook.php:132
 msgid "Quantity consumed"
 msgstr "消耗量"
 
-#: templates/creditentity_form.html.twig inc/entity.class.php:197
+#: templates/creditentity_form.html.twig
 #: inc/notificationtargetentity.class.php:111
-#: inc/notificationtargetentity.class.php:133 hook.php:133
+#: inc/notificationtargetentity.class.php:133 inc/entity.class.php:185
+#: hook.php:133
 msgid "Quantity remaining"
 msgstr "剩余量"
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
 msgid "Low credit alert threshold"
 msgstr "低信用告警阀值"
-
-#: templates/creditentity.hmtl.twig
-msgid "Add a credit voucher"
-msgstr "添加信用凭证"
 
 #: templates/tickets/config.html.twig
 msgid "For followups"
@@ -108,7 +130,7 @@ msgid "Voucher type"
 msgstr "凭证类型"
 
 #: templates/tickets/form.html.twig
-#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:632
+#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:691
 msgid "Date consumed"
 msgstr "消耗日期"
 
@@ -129,87 +151,50 @@ msgstr "申报消费的票证明细"
 msgid "No credit was recorded"
 msgstr "没有信用记录"
 
-#: templates/creditentity_config.hmtl.twig
-msgid "Default options for entity"
-msgstr "实体默认选项"
+#: templates/creditentity.hmtl.twig
+msgid "Add a credit voucher"
+msgstr "添加信用凭证"
 
-#: templates/creditentity_config.hmtl.twig
-msgid "By default consume a voucher for : "
-msgstr "默认消耗凭证为："
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default voucher for : "
-msgstr "默认凭证为："
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for followups"
-msgstr "跟进默认值"
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for tasks"
-msgstr "任务默认值"
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for solutions"
-msgstr "解决方案默认值"
-
-#: inc/ticket.class.php:70 inc/entity.class.php:43
-#: inc/entityconfig.class.php:72 setup.php:107
+#: setup.php:110 inc/entityconfig.class.php:72 inc/ticket.class.php:70
+#: inc/entity.class.php:43
 msgid "Credit voucher"
 msgid_plural "Credit vouchers"
 msgstr[0] "信用凭证"
-
-#: inc/ticket.class.php:499
-msgid "You must provide a credit voucher"
-msgstr "你必须提供信用凭证"
-
-#: inc/ticket.class.php:515
-msgid "You are not allowed to consume credits from the selected entity"
-msgstr "您无权从所选实体中扣除积分"
-
-#: inc/ticket.class.php:524 inc/ticket.class.php:617
-#: inc/ticketconfig.class.php:179 front/ticket.form.php:68
-msgid "This credit voucher cannot be used for this type of ticket"
-msgstr ""
-
-#: inc/ticket.class.php:539 inc/ticket.class.php:548
-#, php-format
-msgid "Quantity consumed exceeds remaining credits: %d"
-msgstr "数量消耗超过剩余信息： %d"
-
-#: inc/ticket.class.php:566 front/ticket.form.php:86
-msgid "Credit voucher successfully added."
-msgstr "信用凭证成功添加。"
-
-#: inc/type.class.php:40
-msgid "Credit voucher type"
-msgid_plural "Credit vouchers types"
-msgstr[0] "信用凭证类型"
-
-#: inc/entity.class.php:110 inc/entity.class.php:124
-msgid "Credit voucher name is mandatory."
-msgstr "信用凭证名称为必填。"
-
-#: inc/entity.class.php:199
-msgid "Low credits alert"
-msgstr "低信用告警"
-
-#: inc/entity.class.php:236
-msgid "Consumed details"
-msgstr " 消耗明细"
 
 #: inc/ticketconfig.class.php:44
 msgid "Default voucher"
 msgid_plural "Default voucher"
 msgstr[0] ""
 
-#: inc/ticketconfig.class.php:276
+#: inc/ticketconfig.class.php:179 inc/ticket.class.php:583
+#: inc/ticket.class.php:676 front/ticket.form.php:68
+msgid "This credit voucher cannot be used for this type of ticket"
+msgstr ""
+
+#: inc/ticketconfig.class.php:285
 msgid "Update in ticket tab"
 msgstr "在工单标签更新"
 
-#: inc/ticketconfig.class.php:277
+#: inc/ticketconfig.class.php:286
 msgid "Update in ticket form"
 msgstr "在工单表更新"
+
+#: inc/ticket.class.php:558
+msgid "You must provide a credit voucher"
+msgstr "你必须提供信用凭证"
+
+#: inc/ticket.class.php:574
+msgid "You are not allowed to consume credits from the selected entity"
+msgstr "您无权从所选实体中扣除积分"
+
+#: inc/ticket.class.php:598 inc/ticket.class.php:607
+#, php-format
+msgid "Quantity consumed exceeds remaining credits: %d"
+msgstr "数量消耗超过剩余信息： %d"
+
+#: inc/ticket.class.php:625 front/ticket.form.php:86
+msgid "Credit voucher successfully added."
+msgstr "信用凭证成功添加。"
 
 #: inc/notificationtargetentity.class.php:68
 msgid "Expiration date"
@@ -240,6 +225,23 @@ msgstr "剩余信用总量或接近为0"
 #: inc/notificationtargetentity.class.php:155
 msgid "The remaining quantity has reached 0 or almost."
 msgstr "剩余数量或几乎为0。"
+
+#: inc/entity.class.php:98 inc/entity.class.php:112
+msgid "Credit voucher name is mandatory."
+msgstr "信用凭证名称为必填。"
+
+#: inc/entity.class.php:187
+msgid "Low credits alert"
+msgstr "低信用告警"
+
+#: inc/entity.class.php:233
+msgid "Consumed details"
+msgstr " 消耗明细"
+
+#: inc/type.class.php:40
+msgid "Credit voucher type"
+msgid_plural "Credit vouchers types"
+msgstr[0] "信用凭证类型"
 
 #: front/ticket.form.php:48
 msgid "Credit voucher entity must be selected."
