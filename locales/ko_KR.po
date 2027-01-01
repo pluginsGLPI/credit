@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 13:05+0000\n"
+"POT-Creation-Date: 2027-01-01 04:40+0000\n"
 "PO-Revision-Date: 2018-06-01 14:02+0000\n"
 "Last-Translator: 조성현 (jaymz9634) <jaymz9634@gmail.com>, 2026\n"
 "Language-Team: Korean (Korea) (https://app.transifex.com/pluginsGLPI/teams/73419/ko_KR/)\n"
@@ -21,13 +21,37 @@ msgstr ""
 "Language: ko_KR\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: templates/creditentity_config.hmtl.twig
+msgid "Default options for entity"
+msgstr "엔티티에 대한 기본 선택사항"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "By default consume a voucher for : "
+msgstr "기본으로 바우처를 사용하는 항목 : "
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default voucher for : "
+msgstr "기본 바우처 :"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for followups"
+msgstr "후속 조치에 대한 기본값"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for tasks"
+msgstr "업무에 대한 기본값"
+
+#: templates/creditentity_config.hmtl.twig
+msgid "Default for solutions"
+msgstr "해결책에 대한 기본값"
+
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:200
+#: inc/entity.class.php:188
 msgid "Usable for incidents"
 msgstr ""
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:201
+#: inc/entity.class.php:189
 msgid "Usable for requests"
 msgstr ""
 
@@ -36,38 +60,36 @@ msgid "Quantities"
 msgstr ""
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:195 inc/notificationtargetentity.class.php:112
-#: inc/notificationtargetentity.class.php:130
+#: inc/notificationtargetentity.class.php:112
+#: inc/notificationtargetentity.class.php:130 inc/entity.class.php:183
 msgid "Quantity sold"
 msgstr "판매 수량"
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
-#: inc/entity.class.php:198 inc/notificationtargetentity.class.php:114
-#: inc/notificationtargetentity.class.php:137
+#: inc/notificationtargetentity.class.php:114
+#: inc/notificationtargetentity.class.php:137 inc/entity.class.php:186
 msgid "Allow overconsumption"
 msgstr "초과소비 허용"
 
 #: templates/creditentity_form.html.twig templates/tickets/form.html.twig
 #: templates/tickets/consume.html.twig
-#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:640
-#: inc/entity.class.php:196 inc/notificationtargetentity.class.php:116
-#: inc/notificationtargetentity.class.php:134 hook.php:132
+#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:699
+#: inc/notificationtargetentity.class.php:116
+#: inc/notificationtargetentity.class.php:134 inc/entity.class.php:184
+#: hook.php:132
 msgid "Quantity consumed"
 msgstr "소비 수량"
 
-#: templates/creditentity_form.html.twig inc/entity.class.php:197
+#: templates/creditentity_form.html.twig
 #: inc/notificationtargetentity.class.php:111
-#: inc/notificationtargetentity.class.php:133 hook.php:133
+#: inc/notificationtargetentity.class.php:133 inc/entity.class.php:185
+#: hook.php:133
 msgid "Quantity remaining"
 msgstr "잔여 수량"
 
 #: templates/creditentity_form.html.twig templates/creditentity.hmtl.twig
 msgid "Low credit alert threshold"
 msgstr "낮은 크레딧 경고 임계값"
-
-#: templates/creditentity.hmtl.twig
-msgid "Add a credit voucher"
-msgstr "크레딧 쿠폰 추가"
 
 #: templates/tickets/config.html.twig
 msgid "For followups"
@@ -106,7 +128,7 @@ msgid "Voucher type"
 msgstr "쿠폰 유형"
 
 #: templates/tickets/form.html.twig
-#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:632
+#: templates/tickets/consumed_details.html.twig inc/ticket.class.php:691
 msgid "Date consumed"
 msgstr "소비 일자"
 
@@ -127,87 +149,50 @@ msgstr "소비로 정의된 티켓의 상세"
 msgid "No credit was recorded"
 msgstr "기록된 크레딧 없음"
 
-#: templates/creditentity_config.hmtl.twig
-msgid "Default options for entity"
-msgstr "엔티티에 대한 기본 선택사항"
+#: templates/creditentity.hmtl.twig
+msgid "Add a credit voucher"
+msgstr "크레딧 쿠폰 추가"
 
-#: templates/creditentity_config.hmtl.twig
-msgid "By default consume a voucher for : "
-msgstr "기본으로 바우처를 사용하는 항목 : "
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default voucher for : "
-msgstr "기본 바우처 :"
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for followups"
-msgstr "후속 조치에 대한 기본값"
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for tasks"
-msgstr "업무에 대한 기본값"
-
-#: templates/creditentity_config.hmtl.twig
-msgid "Default for solutions"
-msgstr "해결책에 대한 기본값"
-
-#: inc/ticket.class.php:70 inc/entity.class.php:43
-#: inc/entityconfig.class.php:72 setup.php:107
+#: setup.php:110 inc/entityconfig.class.php:72 inc/ticket.class.php:70
+#: inc/entity.class.php:43
 msgid "Credit voucher"
 msgid_plural "Credit vouchers"
 msgstr[0] "크레딧 쿠폰"
-
-#: inc/ticket.class.php:499
-msgid "You must provide a credit voucher"
-msgstr "크레딧 쿠폰을 제공해야 합니다"
-
-#: inc/ticket.class.php:515
-msgid "You are not allowed to consume credits from the selected entity"
-msgstr ""
-
-#: inc/ticket.class.php:524 inc/ticket.class.php:617
-#: inc/ticketconfig.class.php:179 front/ticket.form.php:68
-msgid "This credit voucher cannot be used for this type of ticket"
-msgstr ""
-
-#: inc/ticket.class.php:539 inc/ticket.class.php:548
-#, php-format
-msgid "Quantity consumed exceeds remaining credits: %d"
-msgstr "사용된 수량이 잔여 크레딧을 초과합니다: %d"
-
-#: inc/ticket.class.php:566 front/ticket.form.php:86
-msgid "Credit voucher successfully added."
-msgstr "크레딧 쿠폰이 추가되었습니다"
-
-#: inc/type.class.php:40
-msgid "Credit voucher type"
-msgid_plural "Credit vouchers types"
-msgstr[0] "크레딧 쿠폰 유형"
-
-#: inc/entity.class.php:110 inc/entity.class.php:124
-msgid "Credit voucher name is mandatory."
-msgstr "크레딧 바우처 이름은 필수입니다."
-
-#: inc/entity.class.php:199
-msgid "Low credits alert"
-msgstr "낮은 크레딧 경고"
-
-#: inc/entity.class.php:236
-msgid "Consumed details"
-msgstr "소비 상세"
 
 #: inc/ticketconfig.class.php:44
 msgid "Default voucher"
 msgid_plural "Default voucher"
 msgstr[0] ""
 
-#: inc/ticketconfig.class.php:276
+#: inc/ticketconfig.class.php:179 inc/ticket.class.php:583
+#: inc/ticket.class.php:676 front/ticket.form.php:68
+msgid "This credit voucher cannot be used for this type of ticket"
+msgstr ""
+
+#: inc/ticketconfig.class.php:285
 msgid "Update in ticket tab"
 msgstr "티켓 탭에서 업데이트"
 
-#: inc/ticketconfig.class.php:277
+#: inc/ticketconfig.class.php:286
 msgid "Update in ticket form"
 msgstr "티켓 양식에서 업데이트"
+
+#: inc/ticket.class.php:558
+msgid "You must provide a credit voucher"
+msgstr "크레딧 쿠폰을 제공해야 합니다"
+
+#: inc/ticket.class.php:574
+msgid "You are not allowed to consume credits from the selected entity"
+msgstr ""
+
+#: inc/ticket.class.php:598 inc/ticket.class.php:607
+#, php-format
+msgid "Quantity consumed exceeds remaining credits: %d"
+msgstr "사용된 수량이 잔여 크레딧을 초과합니다: %d"
+
+#: inc/ticket.class.php:625 front/ticket.form.php:86
+msgid "Credit voucher successfully added."
+msgstr "크레딧 쿠폰이 추가되었습니다"
 
 #: inc/notificationtargetentity.class.php:68
 msgid "Expiration date"
@@ -238,6 +223,23 @@ msgstr "잔여 크레딧 한도가 0에 가깝거나 0입니다"
 #: inc/notificationtargetentity.class.php:155
 msgid "The remaining quantity has reached 0 or almost."
 msgstr "잔량이 0에 가깝거나 거의 0이 되었습니다"
+
+#: inc/entity.class.php:98 inc/entity.class.php:112
+msgid "Credit voucher name is mandatory."
+msgstr "크레딧 바우처 이름은 필수입니다."
+
+#: inc/entity.class.php:187
+msgid "Low credits alert"
+msgstr "낮은 크레딧 경고"
+
+#: inc/entity.class.php:233
+msgid "Consumed details"
+msgstr "소비 상세"
+
+#: inc/type.class.php:40
+msgid "Credit voucher type"
+msgid_plural "Credit vouchers types"
+msgstr[0] "크레딧 쿠폰 유형"
 
 #: front/ticket.form.php:48
 msgid "Credit voucher entity must be selected."
